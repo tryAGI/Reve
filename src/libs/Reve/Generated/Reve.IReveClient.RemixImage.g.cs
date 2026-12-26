@@ -45,6 +45,21 @@ namespace Reve
         /// Generate a new image by remixing reference images with a text prompt.
         /// </summary>
         /// <param name="request"></param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::Reve.ApiException"></exception>
+        global::System.Threading.Tasks.Task<long> RemixImageWriteToAsync(
+
+            global::Reve.RemixImageRequest request,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::Reve.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Generate a new image by remixing reference images with a text prompt.
+        /// </summary>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Reve.ApiException"></exception>
